@@ -1,0 +1,31 @@
+{
+  "id": "across-the-ages",
+  "title": "Across the Ages",
+  "description": "A custom multi-edition tabletop ruleset for Foundry VTT V14 blending mechanics across 1st–5th edition D&D and Pathfinder 1e/2e.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Aaron Auseth"
+    }
+  ],
+  "esmodules": ["src/across-the-ages.mjs"],
+  "styles": ["styles/across-the-ages.css"],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [],
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": null,
+  "secondaryTokenAttribute": null
+}
