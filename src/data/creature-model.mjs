@@ -1,10 +1,10 @@
-const { SchemaField, NumberField } = foundry.data.fields;
+const { SchemaField, NumberField, SetField, StringField } = foundry.data.fields;
 
 export class CreatureDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     const abilityField = () =>
       new SchemaField({
-        mod: new NumberField({ required: true, integer: true, initial: 0 }),
+        mod: new NumberField({ required: true, integer: true, initial: 0 })
       });
 
     return {
@@ -14,32 +14,36 @@ export class CreatureDataModel extends foundry.abstract.TypeDataModel {
         con: abilityField(),
         int: abilityField(),
         wis: abilityField(),
-        cha: abilityField(),
+        cha: abilityField()
       }),
+      traits: new SetField(
+        new StringField({
+          required: true,
+          blank: false,
+          choices: () => CONFIG.ATA.creatureTraits
+        })
+      )
     };
   }
 
   prepareDerivedData() {
-    const { str, dex, con, wis } = this.abilities;
-
-    // Calculated in memory each cycle; not persisted to the database
     this.saves = {
       fortitude: {
         ability: "con",
-        total: con.mod,
+        total: this.abilities.con.mod
       },
       reflex: {
         ability: "dex",
-        total: dex.mod,
+        total: this.abilities.dex.mod
       },
       will: {
         ability: "wis",
-        total: wis.mod,
-      },
+        total: this.abilities.wis.mod
+      }
     };
 
-    // Keep strength and intelligence accessible for future derived rules
-    this.abilities.str.total = str.mod;
-    this.abilities.int.total = int.mod;
+    for (const ability of Object.values(this.abilities)) {
+      ability.total = ability.mod;
+    }
   }
 }

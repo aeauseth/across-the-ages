@@ -1,0 +1,33 @@
+{
+  "name": "across-the-ages",
+  "version": "0.1.0",
+  "description": "Tooling for Across the Ages Foundry VTT V14 system",
+  "private": true,
+  "scripts": {
+    "lint": "gulp lint",
+    "lint:fix": "gulp lintAutoFix",
+    "prettier": "gulp prettier",
+    "prettier:fix": "gulp prettierAutoFix",
+    "validate": "gulp validate",
+    "autoFix": "gulp autoFix",
+    "watch": "gulp"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.8.0",
+    "gulp": "^5.0.0",
+    "gulp-eslint-new": "^2.6.2",
+    "gulp-plumber": "^1.2.1",
+    "gulp-prettier": "^7.0.0",
+    "gulp-stylelint-esm": "^4.0.0",
+    "prettier": "3.9.6",
+    "stylelint": "^17.14.1",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-prettier": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
