@@ -22,6 +22,11 @@
     }
   ],
   "packs": [],
+  "documentTypes": {
+    "Actor": {
+      "creature": {}
+    }
+  },
   "grid": {
     "distance": 5,
     "units": "ft"
