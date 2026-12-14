@@ -5,6 +5,22 @@
     }
   },
   "ATA": {
+    "Portrait": {
+      "EditHint": "Click to edit portrait or token image"
+    },
+    "Ability": {
+      "str": { "abbr": "STR", "label": "Strength" },
+      "dex": { "abbr": "DEX", "label": "Dexterity" },
+      "con": { "abbr": "CON", "label": "Constitution" },
+      "int": { "abbr": "INT", "label": "Intelligence" },
+      "wis": { "abbr": "WIS", "label": "Wisdom" },
+      "cha": { "abbr": "CHA", "label": "Charisma" }
+    },
+    "Save": {
+      "fortitude": "Fortitude",
+      "reflex": "Reflex",
+      "will": "Will"
+    },
     "Trait": {
       "Label": "Traits",
       "Edit": "Edit Traits",

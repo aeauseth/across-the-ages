@@ -13,6 +13,9 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     },
     form: {
       submitOnChange: true
+    },
+    actions: {
+      editImage: CreatureSheet.#onEditImage
     }
   };
 
@@ -22,6 +25,20 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
   };
 
+  static async #onEditImage(event, target) {
+    event.preventDefault();
+    const field = target.dataset.field || "img";
+    const current = foundry.utils.getProperty(this.document, field);
+    const fp = new foundry.applications.apps.FilePicker({
+      type: "image",
+      current,
+      callback: async (path) => {
+        await this.document.update({ [field]: path });
+      }
+    });
+    return fp.browse();
+  }
+
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const system = this.actor.system;
@@ -30,13 +47,15 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.system = system;
     context.editable = this.isEditable;
 
-    const abilityKeys = ["str", "dex", "con", "int", "wis", "cha"];
-    context.abilities = abilityKeys.map((key) => ({
-      key,
-      label: game.i18n.localize(`ATA.Ability.${key}.abbr`),
-      name: game.i18n.localize(`ATA.Ability.${key}.name`),
-      mod: system.abilities[key].mod
-    }));
+    context.abilities = (CONFIG.ATA?.abilities ?? ["str", "dex", "con", "int", "wis", "cha"]).map((key) => {
+      const abilityData = system.abilities?.[key] ?? {};
+      return {
+        key,
+        abbr: game.i18n.localize(`ATA.Ability.${key}.abbr`),
+        label: game.i18n.localize(`ATA.Ability.${key}.label`),
+        mod: abilityData.mod ?? 0
+      };
+    });
 
     const saveKeys = ["fortitude", "reflex", "will"];
     context.saves = saveKeys.map((key) => ({

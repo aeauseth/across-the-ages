@@ -1,6 +1,14 @@
 <div class="ata-sheet-body">
   <header class="ata-sheet-header">
-    <img class="ata-portrait" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
+    <img
+      class="ata-portrait"
+      src="{{actor.img}}"
+      alt="{{actor.name}}"
+      data-action="editImage"
+      data-field="img"
+      data-edit="img"
+      data-tooltip="{{localize 'ATA.Portrait.EditHint'}}"
+    />
     <div class="ata-header-fields">
       <input class="ata-actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Creature Name" />
 
@@ -13,7 +21,8 @@
                 class="ata-trait-tag"
                 data-trait="{{trait.key}}"
                 data-journal-uuid="{{trait.journalUuid}}"
-                title="{{trait.hint}}"
+                data-tooltip="{{trait.hint}}"
+                data-tooltip-direction="UP"
               >
                 {{trait.label}}
               </button>
@@ -49,7 +58,7 @@
         <h3 class="ata-panel-title">Abilities</h3>
         <div class="ata-ability-list">
           {{#each abilities as |ab|}}
-            <div class="ata-stat-row" title="{{ab.name}}">
+            <div class="ata-stat-row">
               <label class="ata-stat-label" for="ability-{{ab.key}}">{{ab.label}}</label>
               <input
                 id="ability-{{ab.key}}"
