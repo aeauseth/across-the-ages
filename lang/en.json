@@ -1,0 +1,22 @@
+{
+  "TYPES": {
+    "Actor": {
+      "creature": "Creature"
+    }
+  },
+  "ATA": {
+    "Ability": {
+      "str": { "abbr": "STR", "name": "Strength" },
+      "dex": { "abbr": "DEX", "name": "Dexterity" },
+      "con": { "abbr": "CON", "name": "Constitution" },
+      "int": { "abbr": "INT", "name": "Intelligence" },
+      "wis": { "abbr": "WIS", "name": "Wisdom" },
+      "cha": { "abbr": "CHA", "name": "Charisma" }
+    },
+    "Save": {
+      "fortitude": "Fortitude",
+      "reflex": "Reflex",
+      "will": "Will"
+    }
+  }
+}

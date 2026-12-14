@@ -1,0 +1,134 @@
+.across-the-ages.sheet.creature {
+  --ata-bg-base: #1b1918;
+  --ata-bg-panel: #252220;
+  --ata-bg-input: #141211;
+  --ata-border: #443c36;
+  --ata-accent: #c59b5f;
+  --ata-text-primary: #f0ebe3;
+  --ata-text-muted: #a69d92;
+  --ata-radius: 6px;
+  --ata-gap: 0.75rem;
+
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-base);
+}
+
+.across-the-ages.sheet.creature .window-content {
+  padding: var(--ata-gap);
+  background: var(--ata-bg-base);
+}
+
+.across-the-ages .ata-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ata-gap);
+  height: 100%;
+}
+
+.across-the-ages .ata-sheet-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ata-gap);
+  padding: var(--ata-gap);
+  background: var(--ata-bg-panel);
+  border: 1px solid var(--ata-border);
+  border-radius: var(--ata-radius);
+}
+
+.across-the-ages .ata-portrait {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+  cursor: pointer;
+}
+
+.across-the-ages .ata-header-fields {
+  flex: 1;
+}
+
+.across-the-ages .ata-actor-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-input);
+  border: 1px solid var(--ata-border);
+  border-radius: var(--ata-radius);
+  padding: 0.25rem 0.5rem;
+  width: 100%;
+}
+
+.across-the-ages .ata-subtitle,
+.across-the-ages .ata-muted {
+  margin: 0.25rem 0 0;
+  color: var(--ata-text-muted);
+  font-size: 0.85rem;
+}
+
+.across-the-ages .ata-sheet-columns {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--ata-gap);
+  flex: 1;
+}
+
+.across-the-ages .ata-sidebar,
+.across-the-ages .ata-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ata-gap);
+}
+
+.across-the-ages .ata-panel {
+  background: var(--ata-bg-panel);
+  border: 1px solid var(--ata-border);
+  border-radius: var(--ata-radius);
+  padding: var(--ata-gap);
+}
+
+.across-the-ages .ata-panel-title {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--ata-accent);
+  color: var(--ata-accent);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.across-the-ages .ata-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--ata-border) 50%, transparent);
+}
+
+.across-the-ages .ata-stat-row:last-child {
+  border-bottom: none;
+}
+
+.across-the-ages .ata-stat-label {
+  font-weight: 600;
+}
+
+.across-the-ages .ata-stat-label small {
+  color: var(--ata-text-muted);
+  font-weight: 400;
+}
+
+.across-the-ages .ata-mod-input {
+  width: 3.25rem;
+  text-align: center;
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-input);
+  border: 1px solid var(--ata-border);
+  border-radius: var(--ata-radius);
+}
+
+.across-the-ages .ata-stat-value {
+  font-weight: 700;
+  color: var(--ata-accent);
+}

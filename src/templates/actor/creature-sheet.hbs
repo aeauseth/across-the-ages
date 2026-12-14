@@ -1,0 +1,70 @@
+<div class="ata-sheet-body">
+  <header class="ata-sheet-header">
+    <img
+      class="ata-portrait"
+      src="{{actor.img}}"
+      data-edit="img"
+      alt="{{actor.name}}"
+    />
+    <div class="ata-header-fields">
+      <input
+        class="ata-actor-name"
+        name="name"
+        type="text"
+        value="{{actor.name}}"
+        placeholder="Creature Name"
+      />
+      <p class="ata-subtitle">Across the Ages — Creature</p>
+    </div>
+  </header>
+
+  <div class="ata-sheet-columns">
+    <aside class="ata-sidebar">
+      <section class="ata-panel">
+        <h3 class="ata-panel-title">Abilities</h3>
+        <div class="ata-ability-list">
+          {{#each abilities as |ab|}}
+            <div class="ata-stat-row" title="{{ab.name}}">
+              <label
+                class="ata-stat-label"
+                for="ability-{{ab.key}}"
+              >{{ab.label}}</label>
+              <input
+                id="ability-{{ab.key}}"
+                class="ata-mod-input"
+                type="number"
+                name="system.abilities.{{ab.key}}.mod"
+                value="{{ab.mod}}"
+                step="1"
+              />
+            </div>
+          {{/each}}
+        </div>
+      </section>
+
+      <section class="ata-panel">
+        <h3 class="ata-panel-title">Saving Throws</h3>
+        <div class="ata-save-list">
+          {{#each saves as |save|}}
+            <div class="ata-stat-row">
+              <span class="ata-stat-label">{{save.label}}
+                <small>({{save.ability}})</small></span>
+              <span class="ata-stat-value">{{numberFormat
+                  save.total
+                  sign=true
+                }}</span>
+            </div>
+          {{/each}}
+        </div>
+      </section>
+    </aside>
+
+    <main class="ata-main">
+      <section class="ata-panel">
+        <h3 class="ata-panel-title">Overview</h3>
+        <p class="ata-muted">Ancestry / Race Points, Class chassis, and actions
+          will live here.</p>
+      </section>
+    </main>
+  </div>
+</div>
