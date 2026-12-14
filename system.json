@@ -21,7 +21,19 @@
       "path": "lang/en.json"
     }
   ],
-  "packs": [],
+  "packs": [
+    {
+      "name": "rules",
+      "label": "Across the Ages Rules",
+      "path": "packs/rules",
+      "type": "JournalEntry",
+      "system": "across-the-ages",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
   "documentTypes": {
     "Actor": {
       "creature": {}

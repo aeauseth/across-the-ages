@@ -5,18 +5,71 @@
     }
   },
   "ATA": {
-    "Ability": {
-      "str": { "abbr": "STR", "name": "Strength" },
-      "dex": { "abbr": "DEX", "name": "Dexterity" },
-      "con": { "abbr": "CON", "name": "Constitution" },
-      "int": { "abbr": "INT", "name": "Intelligence" },
-      "wis": { "abbr": "WIS", "name": "Wisdom" },
-      "cha": { "abbr": "CHA", "name": "Charisma" }
-    },
-    "Save": {
-      "fortitude": "Fortitude",
-      "reflex": "Reflex",
-      "will": "Will"
+    "Trait": {
+      "Label": "Traits",
+      "Edit": "Edit Traits",
+      "None": "No traits",
+      "NoJournal": "No custom rules journal linked yet for trait: {trait}",
+      "Aberration": {
+        "Label": "Aberration",
+        "Hint": "Bizarre or otherworldly creature whose anatomy or mind defies normal mortal categories."
+      },
+      "Animal": {
+        "Label": "Animal",
+        "Hint": "Natural non-magical beast or wildlife creature."
+      },
+      "Celestial": {
+        "Label": "Celestial",
+        "Hint": "Extraplanar creature tied to upper or righteous planes and celestial forces."
+      },
+      "Construct": {
+        "Label": "Construct",
+        "Hint": "Animated object, golem, or clockwork being crafted rather than naturally born."
+      },
+      "Dragon": {
+        "Label": "Dragon",
+        "Hint": "Reptilian or draconic creature of myth, often possessing breath weapons or elemental affinity."
+      },
+      "Elemental": {
+        "Label": "Elemental",
+        "Hint": "Creature formed from or bound to elemental matter or energy."
+      },
+      "Fey": {
+        "Label": "Fey",
+        "Hint": "Nature or glamour spirit tied to wild places, seasons, or otherworldly courts."
+      },
+      "Fiend": {
+        "Label": "Fiend",
+        "Hint": "Extraplanar creature tied to lower planes, malice, or dark pacts."
+      },
+      "Giant": {
+        "Label": "Giant",
+        "Hint": "Large, humanoid-shaped brute or towering kin."
+      },
+      "Humanoid": {
+        "Label": "Humanoid",
+        "Hint": "Bipedal creature with standard humanoid anatomy and typical gear or cultural assumptions."
+      },
+      "Mindless": {
+        "Label": "Mindless",
+        "Hint": "Creature without a normal ego or intellect, typically immune to mind-affecting effects."
+      },
+      "Monstrosity": {
+        "Label": "Monstrosity",
+        "Hint": "Unnatural or hybrid beast that does not fit standard animal or humanoid groupings."
+      },
+      "Ooze": {
+        "Label": "Ooze",
+        "Hint": "Amorphous, gelatinous, or liquid creature without a fixed body plan."
+      },
+      "Plant": {
+        "Label": "Plant",
+        "Hint": "Flora-based creature or animated vegetation."
+      },
+      "Undead": {
+        "Label": "Undead",
+        "Hint": "Creature animated past death; handles vitality/void interactions and life-drain rules through custom traits."
+      }
     }
   }
 }

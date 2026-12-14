@@ -3,6 +3,17 @@ import gulpEslintNew from "gulp-eslint-new";
 import gulpPlumber from "gulp-plumber";
 import gulpPrettier from "gulp-prettier";
 import gulpStylelint from "gulp-stylelint-esm";
+import fs from "node:fs";
+import path from "node:path";
+import { compilePack, extractPack } from "@foundryvtt/foundryvtt-cli";
+
+const PACKS = [
+  {
+    name: "rules",
+    packDir: path.resolve("packs/rules"),
+    sourceDir: path.resolve("packs/_source/rules")
+  }
+];
 
 const CSS_FILES = ["styles/**/*.css"];
 const JS_FILES = ["**/*.js", "**/*.mjs", "!node_modules/**"];
@@ -72,6 +83,31 @@ const autoFix = gulp.series(fixJs, fixCss, fixPrettier);
 
 function watchFiles() {
   gulp.watch([...JS_FILES, ...CSS_FILES, ...MD_FILES], validate);
+}
+
+export async function unpackPacks() {
+  for (const pack of PACKS) {
+    if (!fs.existsSync(pack.packDir)) {
+      continue;
+    }
+    fs.mkdirSync(pack.sourceDir, { recursive: true });
+    await extractPack(pack.packDir, pack.sourceDir, {
+      log: true,
+      omitVolatile: true
+    });
+  }
+}
+
+export async function packPacks() {
+  for (const pack of PACKS) {
+    if (!fs.existsSync(pack.sourceDir)) {
+      continue;
+    }
+    fs.mkdirSync(pack.packDir, { recursive: true });
+    await compilePack(pack.sourceDir, pack.packDir, {
+      log: true
+    });
+  }
 }
 
 export { watchFiles as default, lint, lintAutoFix, prettier, prettierAutoFix, validate, autoFix };

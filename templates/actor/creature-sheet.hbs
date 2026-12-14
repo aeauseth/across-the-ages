@@ -1,20 +1,45 @@
 <div class="ata-sheet-body">
   <header class="ata-sheet-header">
-    <img
-      class="ata-portrait"
-      src="{{actor.img}}"
-      data-edit="img"
-      alt="{{actor.name}}"
-    />
+    <img class="ata-portrait" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
     <div class="ata-header-fields">
-      <input
-        class="ata-actor-name"
-        name="name"
-        type="text"
-        value="{{actor.name}}"
-        placeholder="Creature Name"
-      />
-      <p class="ata-subtitle">Across the Ages — Creature</p>
+      <input class="ata-actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Creature Name" />
+
+      <div class="ata-trait-bar">
+        <ul class="ata-trait-list">
+          {{#each activeTraits as |trait|}}
+            <li class="ata-trait-item">
+              <button
+                type="button"
+                class="ata-trait-tag"
+                data-trait="{{trait.key}}"
+                data-journal-uuid="{{trait.journalUuid}}"
+                title="{{trait.hint}}"
+              >
+                {{trait.label}}
+              </button>
+            </li>
+          {{else}}
+            <li class="ata-muted">{{localize "ATA.Trait.None"}}</li>
+          {{/each}}
+        </ul>
+
+        {{#if editable}}
+          <details class="ata-trait-editor">
+            <summary class="ata-trait-toggle" title="{{localize 'ATA.Trait.Edit'}}">
+              <i class="fa-solid fa-tags"></i>
+              {{localize "ATA.Trait.Edit"}}
+            </summary>
+            <div class="ata-trait-grid">
+              {{#each traitChoices as |trait|}}
+                <label class="ata-trait-option">
+                  <input type="checkbox" name="system.traits" value="{{trait.key}}" {{checked trait.selected}} />
+                  <span>{{trait.label}}</span>
+                </label>
+              {{/each}}
+            </div>
+          </details>
+        {{/if}}
+      </div>
     </div>
   </header>
 
@@ -25,10 +50,7 @@
         <div class="ata-ability-list">
           {{#each abilities as |ab|}}
             <div class="ata-stat-row" title="{{ab.name}}">
-              <label
-                class="ata-stat-label"
-                for="ability-{{ab.key}}"
-              >{{ab.label}}</label>
+              <label class="ata-stat-label" for="ability-{{ab.key}}">{{ab.label}}</label>
               <input
                 id="ability-{{ab.key}}"
                 class="ata-mod-input"
@@ -49,10 +71,7 @@
             <div class="ata-stat-row">
               <span class="ata-stat-label">{{save.label}}
                 <small>({{save.ability}})</small></span>
-              <span class="ata-stat-value">{{numberFormat
-                  save.total
-                  sign=true
-                }}</span>
+              <span class="ata-stat-value">{{numberFormat save.total sign=true}}</span>
             </div>
           {{/each}}
         </div>
@@ -62,8 +81,7 @@
     <main class="ata-main">
       <section class="ata-panel">
         <h3 class="ata-panel-title">Overview</h3>
-        <p class="ata-muted">Ancestry / Race Points, Class chassis, and actions
-          will live here.</p>
+        <p class="ata-muted">Ancestry / Race Points, Class chassis, and actions will live here.</p>
       </section>
     </main>
   </div>

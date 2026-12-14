@@ -102,8 +102,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.25rem 0;
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--ata-border) 50%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ata-border) 50%, transparent);
 }
 
 .across-the-ages .ata-stat-row:last-child {
@@ -131,4 +130,80 @@
 .across-the-ages .ata-stat-value {
   font-weight: 700;
   color: var(--ata-accent);
+}
+
+.across-the-ages .ata-trait-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.across-the-ages .ata-trait-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.across-the-ages .ata-trait-item {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.across-the-ages .ata-trait-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-input);
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+  cursor: pointer;
+}
+
+.across-the-ages .ata-trait-editor {
+  position: relative;
+}
+
+.across-the-ages .ata-trait-toggle {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--ata-accent);
+  user-select: none;
+}
+
+.across-the-ages .ata-trait-grid {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(7.5rem, 1fr));
+  gap: 0.35rem 0.75rem;
+  padding: 0.65rem;
+  background: var(--ata-bg-panel);
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+}
+
+.across-the-ages .ata-trait-option {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  cursor: pointer;
 }

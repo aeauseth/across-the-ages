@@ -1,0 +1,65 @@
+{
+  "name": "Creature Traits",
+  "_id": "ysL0ccXpzJpbE3cE",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Celestial",
+      "type": "text",
+      "_id": "Nv8iEhwsLCUvykpA",
+      "system": {},
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p></p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "category": null,
+      "ownership": {
+        "default": -1,
+        "hr5H71mlU1uxNERX": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "across-the-ages",
+        "systemVersion": "0.1.0",
+        "createdTime": 1797230323160,
+        "modifiedTime": 1797230466799,
+        "lastModifiedBy": "hr5H71mlU1uxNERX",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      },
+      "_key": "!journal.pages!ysL0ccXpzJpbE3cE.Nv8iEhwsLCUvykpA"
+    }
+  ],
+  "folder": null,
+  "categories": [],
+  "sort": 0,
+  "ownership": {
+    "default": 0,
+    "hr5H71mlU1uxNERX": 3
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "across-the-ages",
+    "systemVersion": "0.1.0",
+    "createdTime": 1797230314892,
+    "modifiedTime": 1797230314892,
+    "lastModifiedBy": "hr5H71mlU1uxNERX",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!journal!ysL0ccXpzJpbE3cE"
+}
