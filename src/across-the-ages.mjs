@@ -16,7 +16,8 @@ Hooks.once("init", () => {
   });
 
   CONFIG.Item.dataModels.raceTrait = RaceTraitDataModel;
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "across-the-ages", RaceTraitSheet, {
+
+  foundry.documents.collections.Items.registerSheet("across-the-ages", RaceTraitSheet, {
     types: ["raceTrait"],
     makeDefault: true,
     label: "ATA.Sheet.RaceTrait"
