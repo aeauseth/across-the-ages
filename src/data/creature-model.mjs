@@ -31,7 +31,24 @@ export class CreatureDataModel extends foundry.abstract.TypeDataModel {
   }
 
   prepareDerivedData() {
-    super.prepareDerivedData();
+    this.saves = {
+      fortitude: {
+        ability: "con",
+        total: this.abilities.con.mod
+      },
+      reflex: {
+        ability: "dex",
+        total: this.abilities.dex.mod
+      },
+      will: {
+        ability: "wis",
+        total: this.abilities.wis.mod
+      }
+    };
+
+    for (const ability of Object.values(this.abilities)) {
+      ability.total = ability.mod;
+    }
 
     const raceConfig = CONFIG.ATA?.races?.[this.race] ?? null;
     const traitConfigMap = CONFIG.ATA?.raceTraits ?? {};

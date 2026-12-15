@@ -1,0 +1,90 @@
+{{!-- templates/item/race-trait-sheet.hbs --}}
+<div class="ata-item-sheet race-trait-sheet">
+  <header class="sheet-header">
+    <img class="profile-img" src="{{document.img}}" data-edit="img" title="{{document.name}}" />
+    <h1>
+      <input name="name" type="text" value="{{document.name}}" placeholder="Trait Name" />
+    </h1>
+  </header>
+
+  <section class="sheet-body">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Slug</label>
+        <input type="text" name="system.slug" value="{{system.slug}}" />
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select name="system.category">
+          {{#each categoryOptions as |opt|}}
+            <option value="{{opt.value}}" {{#if opt.selected}}selected{{/if}}>{{opt.label}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Race Points (RP)</label>
+        <input type="number" name="system.rp" value="{{system.rp}}" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label>Exclusive Group</label>
+        <input type="text" name="system.exclusiveGroup" value="{{system.exclusiveGroup}}" />
+      </div>
+
+      <div class="form-group">
+        <label>Taken At Level</label>
+        <input type="number" name="system.takenAtLevel" value="{{system.takenAtLevel}}" min="1" max="20" step="1" />
+      </div>
+    </div>
+
+    <div class="changes-section">
+      <header class="changes-header">
+        <h3>Rule Changes</h3>
+        <button type="button" data-action="addChange">+ Add Change</button>
+      </header>
+
+      {{#if changes.length}}
+        <table class="changes-table">
+          <thead>
+            <tr>
+              <th>Attribute Key</th>
+              <th>Mode</th>
+              <th>Value</th>
+              <th>Priority</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each changes as |change|}}
+              <tr>
+                <td>
+                  <input type="text" name="system.changes.{{change.index}}.key" value="{{change.key}}" placeholder="system.skills.bonusRanksPerLevel" />
+                </td>
+                <td>
+                  <select name="system.changes.{{change.index}}.mode">
+                    {{#each ../modeOptions as |m|}}
+                      <option value="{{m.value}}" {{#if (eq m.value change.mode)}}selected{{/if}}>{{m.label}}</option>
+                    {{/each}}
+                  </select>
+                </td>
+                <td>
+                  <input type="text" name="system.changes.{{change.index}}.value" value="{{change.value}}" />
+                </td>
+                <td>
+                  <input type="number" name="system.changes.{{change.index}}.priority" value="{{change.priority}}" step="1" />
+                </td>
+                <td>
+                  <button type="button" data-action="deleteChange" data-index="{{change.index}}" title="Remove Change">✕</button>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      {{else}}
+        <p class="hint">No mechanical changes configured. Add a change row for automated bonuses.</p>
+      {{/if}}
+    </div>
+  </section>
+</div>

@@ -32,11 +32,37 @@
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "race-traits",
+      "label": "Race Traits",
+      "path": "packs/race-traits",
+      "type": "Item",
+      "system": "across-the-ages",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "races",
+      "label": "Races",
+      "path": "packs/races",
+      "type": "Item",
+      "system": "across-the-ages",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "documentTypes": {
     "Actor": {
       "creature": {}
+    },
+    "Item": {
+      "race": {},
+      "raceTrait": {}
     }
   },
   "grid": {
