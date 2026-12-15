@@ -23,6 +23,7 @@ export class RaceTraitSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   };
 
   async _prepareContext(options) {
+    globalThis.item = this.item;
     const context = await super._prepareContext(options);
     const categories = CONFIG.ATA?.raceTraitCategories ?? {};
 

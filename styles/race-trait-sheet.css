@@ -1,0 +1,67 @@
+/* styles/race-trait-sheet.css */
+.ata-item-sheet.race-trait-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  gap: var(--ata-gap);
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-base);
+}
+
+.ata-item-sheet.race-trait-sheet .sheet-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ata-gap);
+  flex: 0 0 auto;
+}
+
+.ata-item-sheet.race-trait-sheet .profile-img {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  object-fit: contain;
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+}
+
+.ata-item-sheet.race-trait-sheet .sheet-header h1 {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.ata-item-sheet.race-trait-sheet .sheet-header input[name="name"] {
+  width: 100%;
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-input);
+  border: 1px solid var(--ata-border);
+  border-radius: var(--ata-radius);
+  padding: 0.25rem 0.5rem;
+}
+
+.ata-item-sheet.race-trait-sheet .sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.ata-item-sheet.race-trait-sheet .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.ata-item-sheet.race-trait-sheet .changes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.ata-item-sheet.race-trait-sheet .changes-table {
+  width: 100%;
+  border-collapse: collapse;
+}

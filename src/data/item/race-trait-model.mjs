@@ -17,7 +17,7 @@ export class RaceTraitDataModel extends foundry.abstract.TypeDataModel {
       // Manually evaluated in CreatureDataModel.prepareDerivedData()
       changes: new fields.ArrayField(
         new fields.SchemaField({
-          key: new fields.StringField({ required: true, blank: false }),
+          key: new fields.StringField({ required: true, blank: true, initial: "" }),
           mode: new fields.StringField({
             required: true,
             initial: "add",

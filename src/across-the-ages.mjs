@@ -1,5 +1,5 @@
-import { CreatureDataModel } from "./data/creature-model.mjs";
-import { CreatureSheet } from "./sheets/creature-sheet.mjs";
+import { CreatureDataModel } from "./data/actor/creature-model.mjs";
+import { CreatureSheet } from "./sheets/actor/creature-sheet.mjs";
 import { RaceTraitDataModel } from "./data/item/race-trait-model.mjs";
 import { RaceTraitSheet } from "./sheets/item/race-trait-sheet.mjs";
 import { ATA } from "./config.mjs";

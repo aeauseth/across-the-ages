@@ -92,6 +92,37 @@
         <h3 class="ata-panel-title">Overview</h3>
         <p class="ata-muted">Ancestry / Race Points, Class chassis, and actions will live here.</p>
       </section>
+      
+      <section class="ata-panel ata-race-traits-panel">
+        <header class="ata-panel-header">
+          <h3 class="ata-panel-title">Race Traits</h3>
+          <span class="ata-rp-total">Total RP: {{totalRacePoints}}</span>
+        </header>
+
+        {{#if raceTraits.length}}
+          <ul class="ata-item-list">
+            {{#each raceTraits as |trait|}}
+              <li class="ata-item-row" data-item-id="{{trait.id}}">
+                <img class="ata-item-icon" src="{{trait.img}}" alt="{{trait.name}}" />
+                <a class="ata-item-name" data-action="openItem">{{trait.name}}</a>
+                <span class="ata-item-rp">{{trait.rp}} RP</span>
+                {{#if ../editable}}
+                  <div class="ata-item-controls">
+                    <button type="button" data-action="openItem" title="Edit Trait">
+                      <i class="fa-solid fa-pen-to-square"></i>
+                    </button>
+                    <button type="button" data-action="deleteItem" title="Remove Trait">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                {{/if}}
+              </li>
+            {{/each}}
+          </ul>
+        {{else}}
+          <p class="ata-muted">Drag and drop race traits here from the sidebar or Race Traits compendium.</p>
+        {{/if}}
+      </section>
     </main>
   </div>
 </div>

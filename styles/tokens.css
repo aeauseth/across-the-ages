@@ -1,0 +1,13 @@
+:root {
+  --ata-bg-base: #1b1918;
+  --ata-bg-panel: #252220;
+  --ata-bg-input: #141211;
+  --ata-border: #443c36;
+  --ata-accent: #c59b5f;
+  --ata-text-primary: #f0ebe3;
+  --ata-text-muted: #a69d92;
+  --ata-radius: 6px;
+  --ata-gap: 0.75rem;
+  --ata-delta-added: #2ea043;
+  --ata-delta-removed: #f85149;
+}

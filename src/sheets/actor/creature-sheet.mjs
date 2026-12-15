@@ -15,7 +15,9 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       submitOnChange: true
     },
     actions: {
-      editImage: CreatureSheet.#onEditImage
+      editImage: CreatureSheet.#onEditImage,
+      openItem: CreatureSheet.#onOpenItem,
+      deleteItem: CreatureSheet.#onDeleteItem
     }
   };
 
@@ -40,6 +42,7 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   async _prepareContext(options) {
+    globalThis.actor = this.actor;
     const context = await super._prepareContext(options);
     const system = this.actor.system;
 
@@ -56,6 +59,21 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         mod: abilityData.mod ?? 0
       };
     });
+
+    const raceTraitItems = this.actor.items
+      .filter((item) => item.type === "raceTrait")
+      .map((item) => ({
+        id: item.id,
+        name: item.name,
+        img: item.img,
+        slug: item.system.slug,
+        category: item.system.category,
+        rp: item.system.rp ?? 0,
+        takenAtLevel: item.system.takenAtLevel ?? 1
+      }));
+
+    context.raceTraits = raceTraitItems;
+    context.totalRacePoints = raceTraitItems.reduce((sum, t) => sum + t.rp, 0);
 
     const saveKeys = ["fortitude", "reflex", "will"];
     context.saves = saveKeys.map((key) => ({
@@ -117,5 +135,17 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         }
       });
     }
+  }
+
+  static async #onOpenItem(_event, target) {
+    const itemId = target.closest("[data-item-id]")?.dataset.itemId;
+    const item = this.actor.items.get(itemId);
+    item?.sheet?.render(true);
+  }
+
+  static async #onDeleteItem(_event, target) {
+    const itemId = target.closest("[data-item-id]")?.dataset.itemId;
+    if (!itemId) return;
+    await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
   }
 }

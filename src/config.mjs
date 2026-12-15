@@ -14,6 +14,22 @@ ATA.raceTraitCategories = {
   featAndSkill: {
     label: "ATA.RaceTraitCategory.featAndSkill",
     exclusive: false
+  },
+  typeQuality: {
+    label: "ATA.RaceTraitCategory.typeQuality",
+    exclusive: true
+  },
+  sizeQuality: {
+    label: "ATA.RaceTraitCategory.sizeQuality",
+    exclusive: true
+  },
+  abilityModifiers: {
+    label: "ATA.RaceTraitCategory.abilityModifiers",
+    exclusive: false
+  },
+  languages: {
+    label: "ATA.RaceTraitCategory.languages",
+    exclusive: false
   }
 };
 
