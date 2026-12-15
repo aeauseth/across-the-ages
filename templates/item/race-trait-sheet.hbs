@@ -9,6 +9,19 @@
 
   <section class="sheet-body">
     <div class="form-grid">
+
+        <div class="form-group description-group">
+        <label>Description</label>
+        <prose-mirror
+            name="system.description"
+            value="{{system.description}}"
+            {{#unless editable}}disabled{{/unless}}
+        >
+            {{{enrichedDescription}}}
+        </prose-mirror>
+        </div>
+
+
       <div class="form-group">
         <label>Slug</label>
         <input type="text" name="system.slug" value="{{system.slug}}" />

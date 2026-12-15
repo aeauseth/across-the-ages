@@ -26,7 +26,9 @@ export class RaceTraitDataModel extends foundry.abstract.TypeDataModel {
           value: new fields.StringField({ required: true, initial: "0" }),
           priority: new fields.NumberField({ initial: 20, integer: true })
         })
-      )
+      ),
+
+      description: new fields.StringField({ required: true, blank: true, initial: "" })
     };
   }
 }

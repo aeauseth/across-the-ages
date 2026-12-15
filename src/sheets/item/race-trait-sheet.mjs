@@ -27,9 +27,17 @@ export class RaceTraitSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const context = await super._prepareContext(options);
     const categories = CONFIG.ATA?.raceTraitCategories ?? {};
 
+    const rawDescription = this.document.system.description ?? "";
+    const enrichedDescription = await foundry.applications.ux.TextEditor.implementation.enrichHTML(rawDescription, {
+      async: true,
+      secrets: this.document.isOwner,
+      relativeTo: this.document
+    });
+
     return {
       ...context,
       system: this.document.system,
+      enrichedDescription,
       categoryOptions: Object.entries(categories).map(([value, cfg]) => ({
         value,
         label: cfg.label ? game.i18n.localize(cfg.label) : value,
