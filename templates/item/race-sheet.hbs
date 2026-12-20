@@ -1,0 +1,74 @@
+<section class="ata-item-sheet race-sheet">
+  <header class="sheet-header">
+    <img
+      class="profile-img"
+      src="{{item.img}}"
+      alt="{{item.name}}"
+      data-edit="img"
+    />
+    <h1>
+      <input
+        type="text"
+        name="name"
+        value="{{item.name}}"
+        placeholder="Race Name"
+      />
+    </h1>
+    <div class="rp-summary" title="Sum of RP across linked race traits">
+      <span class="rp-label">Total RP</span>
+      <strong class="rp-value">{{totalRp}}</strong>
+    </div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="traits-header">
+      <h2>Race Traits</h2>
+      <div class="traits-actions">
+        <span class="rp-inline">RP: <strong>{{totalRp}}</strong></span>
+        <button type="button" data-action="browseTraits">
+          <i class="fas fa-book-open"></i> Browse Traits
+        </button>
+      </div>
+    </div>
+
+    <p class="drop-hint">Drag and drop <code>raceTrait</code> items from the sidebar or a compendium to link them.</p>
+
+    <ul class="traits-list">
+      {{#each traits as |trait|}}
+        <li class="trait-row {{#if trait.missing}}is-missing{{/if}}">
+          <button
+            type="button"
+            class="trait-open"
+            data-action="openTrait"
+            data-uuid="{{trait.uuid}}"
+            title="{{trait.uuid}}"
+          >
+            <img src="{{trait.img}}" alt="{{trait.name}}" />
+            <span class="trait-name">{{trait.name}}</span>
+          </button>
+          <span class="trait-rp" title="Trait RP">{{trait.rp}} RP</span>
+          <button
+            type="button"
+            data-action="removeTrait"
+            data-index="{{trait.index}}"
+            title="Remove trait"
+          >
+            <i class="fas fa-trash"></i>
+          </button>
+        </li>
+      {{/each}}
+    </ul>
+
+    <div class="description-group">
+      <label for="race-description">Description</label>
+      <prose-mirror
+        id="race-description"
+        name="system.description"
+        value="{{system.description}}"
+        collaborative
+      >
+        {{{enrichedDescription}}}
+      </prose-mirror>
+    </div>
+  </div>
+</section>

@@ -4,6 +4,7 @@
       "creature": "Creature"
     },
     "Item": {
+      "race": "Race",
       "raceTrait": "Race Trait"
     }
   },

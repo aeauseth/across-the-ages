@@ -1,16 +1,11 @@
+{{log 'creature-sheet.hbs' this}}
+
 <div class="ata-sheet-body">
   <header class="ata-sheet-header">
-    <img
-      class="ata-portrait"
-      src="{{actor.img}}"
-      alt="{{actor.name}}"
-      data-action="editImage"
-      data-field="img"
-      data-edit="img"
-      data-tooltip="{{localize 'ATA.Portrait.EditHint'}}"
-    />
+    <img class="ata-portrait" src="{{actor.img}}" data-edit="img" alt="{{actor.name}}" />
     <div class="ata-header-fields">
       <input class="ata-actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Creature Name" />
+
       <div class="ata-trait-bar">
         <ul class="ata-trait-list">
           {{#each activeTraits as |trait|}}
@@ -20,8 +15,7 @@
                 class="ata-trait-tag"
                 data-trait="{{trait.key}}"
                 data-journal-uuid="{{trait.journalUuid}}"
-                data-tooltip="{{trait.hint}}"
-                data-tooltip-direction="UP"
+                title="{{trait.hint}}"
               >
                 {{trait.label}}
               </button>
@@ -30,10 +24,29 @@
             <li class="ata-muted">{{localize "ATA.Trait.None"}}</li>
           {{/each}}
         </ul>
+
+        {{#if editable}}
+          <details class="ata-trait-editor">
+            <summary class="ata-trait-toggle" title="{{localize 'ATA.Trait.Edit'}}">
+              <i class="fa-solid fa-tags"></i> {{localize "ATA.Trait.Edit"}}
+            </summary>
+            <div class="ata-trait-grid">
+              {{#each traitChoices as |trait|}}
+                <label class="ata-trait-option">
+                  <input
+                    type="checkbox"
+                    name="system.traits"
+                    value="{{trait.key}}"
+                    {{checked trait.selected}}
+                  />
+                  <span>{{trait.label}}</span>
+                </label>
+              {{/each}}
+            </div>
+          </details>
+        {{/if}}
       </div>
     </div>
-  </header>
-
   </header>
 
   <div class="ata-sheet-columns">
@@ -42,7 +55,7 @@
         <h3 class="ata-panel-title">Abilities</h3>
         <div class="ata-ability-list">
           {{#each abilities as |ab|}}
-            <div class="ata-stat-row">
+            <div class="ata-stat-row" title="{{ab.name}}">
               <label class="ata-stat-label" for="ability-{{ab.key}}">{{ab.label}}</label>
               <input
                 id="ability-{{ab.key}}"
@@ -62,8 +75,7 @@
         <div class="ata-save-list">
           {{#each saves as |save|}}
             <div class="ata-stat-row">
-              <span class="ata-stat-label">{{save.label}}
-                <small>({{save.ability}})</small></span>
+              <span class="ata-stat-label">{{save.label}} <small>({{save.ability}})</small></span>
               <span class="ata-stat-value">{{numberFormat save.total sign=true}}</span>
             </div>
           {{/each}}
@@ -72,15 +84,20 @@
     </aside>
 
     <main class="ata-main">
-      <section class="ata-panel">
-        <h3 class="ata-panel-title">Overview</h3>
-        <p class="ata-muted">Ancestry / Race Points, Class chassis, and actions will live here.</p>
-      </section>
-      
       <section class="ata-panel ata-race-traits-panel">
         <header class="ata-panel-header">
           <h3 class="ata-panel-title">Race Traits</h3>
-          <span class="ata-rp-total">Total RP: {{totalRacePoints}}</span>
+          <div class="ata-panel-actions">
+            <span class="ata-rp-total">Total RP: {{totalRacePoints}}</span>
+            {{#if editable}}
+              <button type="button" data-action="browseRaces">
+                <i class="fa-solid fa-users"></i> Browse Races
+              </button>
+              <button type="button" data-action="browseTraits">
+                <i class="fa-solid fa-book-open"></i> Browse Traits
+              </button>
+            {{/if}}
+          </div>
         </header>
 
         {{#if raceTraits.length}}
@@ -104,7 +121,7 @@
             {{/each}}
           </ul>
         {{else}}
-          <p class="ata-muted">Drag and drop race traits here from the sidebar or Race Traits compendium.</p>
+          <p class="ata-muted">Drop a Race or Race Trait here, or use Browse Races / Browse Traits above.</p>
         {{/if}}
       </section>
     </main>

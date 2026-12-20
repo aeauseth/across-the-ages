@@ -1,0 +1,178 @@
+/* styles/race-sheet.css */
+.ata-item-sheet.race-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  gap: var(--ata-gap);
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-base);
+}
+
+.ata-item-sheet.race-sheet .sheet-header {
+  display: flex;
+  align-items: center;
+  gap: var(--ata-gap);
+  flex: 0 0 auto;
+}
+
+.ata-item-sheet.race-sheet .profile-img {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  object-fit: contain;
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+}
+
+.ata-item-sheet.race-sheet .sheet-header h1 {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.ata-item-sheet.race-sheet .sheet-header input[name="name"] {
+  width: 100%;
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-input);
+  border: 1px solid var(--ata-border);
+  border-radius: var(--ata-radius);
+  padding: 0.25rem 0.5rem;
+}
+
+.ata-item-sheet.race-sheet .rp-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+  background: var(--ata-bg-input);
+  flex: 0 0 auto;
+}
+
+.ata-item-sheet.race-sheet .rp-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.ata-item-sheet.race-sheet .rp-value {
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.ata-item-sheet.race-sheet .sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.ata-item-sheet.race-sheet .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.ata-item-sheet.race-sheet .form-group input {
+  width: 100%;
+  color: var(--ata-text-primary);
+  background: var(--ata-bg-input);
+  border: 1px solid var(--ata-border);
+  border-radius: var(--ata-radius);
+  padding: 0.25rem 0.5rem;
+}
+
+.ata-item-sheet.race-sheet .traits-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.ata-item-sheet.race-sheet .traits-header h2 {
+  margin: 0;
+}
+
+.ata-item-sheet.race-sheet .traits-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ata-item-sheet.race-sheet .drop-hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--ata-text-muted);
+}
+
+.ata-item-sheet.race-sheet .traits-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ata-item-sheet.race-sheet .trait-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ata-item-sheet.race-sheet .trait-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ata-item-sheet.race-sheet .trait-row.is-missing .trait-open {
+  border-color: var(--ata-delta-removed, #f85149);
+}
+
+.ata-item-sheet.race-sheet .trait-open img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: 0 0 20px;
+}
+
+.ata-item-sheet.race-sheet .trait-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ata-item-sheet.race-sheet .trait-rp {
+  flex: 0 0 auto;
+  min-width: 3.5rem;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--ata-text-muted);
+}
+
+.ata-item-sheet.race-sheet .description-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.ata-item-sheet.race-sheet .description-group prose-mirror {
+  min-height: 8rem;
+  padding: 0.35rem;
+  background: var(--ata-bg-input);
+  color: var(--ata-text-primary);
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+}
