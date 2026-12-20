@@ -1,24 +1,41 @@
-import { getPointBuyCosts, calculatePointBuySpend } from "../../helpers/point-buy.mjs";
+import { getAbilityKeys, getPointBuyCosts, calculatePointBuySpend } from "../../helpers/point-buy.mjs";
 
-const { SchemaField, NumberField, StringField } = foundry.data.fields;
+const { SchemaField, NumberField } = foundry.data.fields;
 
 export class CreatureDataModel extends foundry.abstract.TypeDataModel {
   static defineSchema() {
-    const statBlock = () =>
-      new SchemaField({
-        mod: new NumberField({ required: true, integer: true, initial: 0 })
+    const abilityKeys = getAbilityKeys();
+    const abilityFields = {};
+
+    for (const key of abilityKeys) {
+      abilityFields[key] = new SchemaField({
+        base: new NumberField({
+          required: true,
+          integer: true,
+          min: 0,
+          initial: 0
+        }),
+        race: new NumberField({
+          required: true,
+          integer: true,
+          initial: 0
+        }),
+        level: new NumberField({
+          required: true,
+          integer: true,
+          initial: 0
+        }),
+        temp: new NumberField({
+          required: true,
+          integer: true,
+          initial: 0
+        })
       });
+    }
 
     return {
-      abilities: new SchemaField({
-        str: statBlock(),
-        dex: statBlock(),
-        con: statBlock(),
-        int: statBlock(),
-        wis: statBlock(),
-        cha: statBlock()
-      }),
-      race: new StringField({ initial: "human", blank: true })
+      race: new foundry.data.fields.StringField({ initial: "" }),
+      abilities: new SchemaField(abilityFields)
     };
   }
 
