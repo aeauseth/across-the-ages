@@ -84,6 +84,58 @@
     </aside>
 
     <main class="ata-main">
+
+      <section class="ata-point-buy">
+  <header class="ata-point-buy__header">
+    <span>Point Buy: <strong>{{pointBuy.spent}}</strong> / {{pointBuy.budget}}</span>
+    <span>Remaining: <strong>{{pointBuy.remaining}}</strong></span>
+  </header>
+
+  {{#unless pointBuy.valid}}
+    <ul class="ata-point-buy__errors">
+      {{#each pointBuy.errors as |err|}}
+        <li>{{err}}</li>
+      {{/each}}
+    </ul>
+  {{/unless}}
+
+  <div class="ata-point-buy__list">
+    {{#each abilities as |ab|}}
+      <div class="ata-point-buy__row" data-ability="{{ab.key}}">
+        <span class="ata-point-buy__label">{{ab.label}}</span>
+
+        <div class="ata-point-buy__stepper">
+          <button
+            type="button"
+            data-action="adjustBase"
+            data-ability="{{ab.key}}"
+            data-delta="-1"
+            {{#unless ab.canDecrease}}disabled{{/unless}}
+          >−</button>
+
+          <span class="ata-point-buy__base">+{{ab.base}}</span>
+
+          <button
+            type="button"
+            data-action="adjustBase"
+            data-ability="{{ab.key}}"
+            data-delta="1"
+            {{#unless ab.canIncrease}}disabled{{/unless}}
+          >+</button>
+        </div>
+
+        <span class="ata-point-buy__cost">{{ab.cost}} pts</span>
+        <span
+          class="ata-point-buy__mod"
+          title="Base: {{ab.base}} · Race: {{ab.race}} · Level: {{ab.level}} · Temp: {{ab.temp}}"
+        >
+          {{numberFormat ab.mod decimals=0 sign=true}}
+        </span>
+      </div>
+    {{/each}}
+  </div>
+</section>
+
       <section class="ata-panel ata-race-traits-panel">
         <header class="ata-panel-header">
           <h3 class="ata-panel-title">Race Traits</h3>

@@ -1,4 +1,6 @@
 import { applyRaceToActor } from "../../documents/race-applier.mjs";
+import { getAbilityKeys, getPointBuyCosts, getPointBuyBudget } from "../../helpers/point-buy.mjs";
+import { ATA } from "../../config.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -18,6 +20,7 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       submitOnChange: true
     },
     actions: {
+      adjustBase: CreatureSheet.#onAdjustBase,
       browseRaces: CreatureSheet.#onBrowseRaces,
       browseTraits: CreatureSheet.#onBrowseTraits,
       openItem: CreatureSheet.#onOpenItem,
@@ -39,13 +42,51 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     context.system = system;
     context.editable = this.isEditable;
 
-    const abilityKeys = ["str", "dex", "con", "int", "wis", "cha"];
-    context.abilities = abilityKeys.map((key) => ({
-      key,
-      label: game.i18n.localize(`ATA.Ability.${key}.abbr`),
-      name: game.i18n.localize(`ATA.Ability.${key}.label`),
-      mod: system.abilities?.[key]?.mod ?? 0
-    }));
+    const costs = getPointBuyCosts();
+    const budget = getPointBuyBudget();
+    const tiers = Object.keys(costs)
+      .map(Number)
+      .filter((n) => Number.isInteger(n) && n >= 0)
+      .sort((a, b) => a - b);
+
+    const sysPointBuy = system.pointBuy;
+    const spent = Number.isFinite(Number(sysPointBuy?.spent)) ? Number(sysPointBuy.spent) : 0;
+    const remaining = Number.isFinite(Number(sysPointBuy?.remaining)) ? Number(sysPointBuy.remaining) : budget - spent;
+    const errors = Array.isArray(sysPointBuy?.errors) ? sysPointBuy.errors : [];
+
+    const pointBuy = {
+      spent,
+      budget,
+      remaining,
+      valid: sysPointBuy?.valid ?? (spent <= budget && errors.length === 0),
+      errors
+    };
+    context.pointBuy = pointBuy;
+    context.pointBuyTiers = tiers;
+    context.pointBuyCosts = costs;
+
+    const abilities = getAbilityKeys().map((key) => {
+      const ab = system.abilities?.[key] ?? {};
+      const base = Number(ab.base ?? 0);
+      const cost = Number(costs[base] ?? 0);
+      const nextTier = base + 1;
+      const nextCost = Object.prototype.hasOwnProperty.call(costs, nextTier) ? Number(costs[nextTier]) - cost : null;
+
+      return {
+        key,
+        label: ATA?.abilities?.[key]?.label ?? key.toUpperCase(),
+        base,
+        race: Number(ab.race ?? 0),
+        level: Number(ab.level ?? 0),
+        temp: Number(ab.temp ?? 0),
+        mod: Number(ab.mod ?? 0),
+        total: Number(ab.total ?? 0),
+        cost,
+        canIncrease: nextCost !== null && nextCost <= pointBuy.remaining,
+        canDecrease: base > 0
+      };
+    });
+    context.abilities = abilities;
 
     const saveKeys = ["fortitude", "reflex", "will"];
     context.saves = saveKeys.map((key) => ({
@@ -160,6 +201,21 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     }
 
     return super._onDropItem(event, data);
+  }
+
+  static async #onAdjustBase(event, target) {
+    event.preventDefault();
+    const key = target.dataset.ability;
+    const delta = Number(target.dataset.delta ?? 0);
+    if (!key || !delta) return;
+
+    const costs = getPointBuyCosts();
+    const maxTier = Math.max(0, ...Object.keys(costs).map(Number));
+    const current = Number(this.actor.system.abilities?.[key]?.base ?? 0);
+    const next = Math.max(0, Math.min(maxTier, current + delta));
+    if (next === current) return;
+
+    await this.actor.update({ [`system.abilities.${key}.base`]: next });
   }
 
   static async #onBrowseRaces(_event, _target) {
