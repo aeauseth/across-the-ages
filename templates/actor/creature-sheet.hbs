@@ -11,7 +11,6 @@
     />
     <div class="ata-header-fields">
       <input class="ata-actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Creature Name" />
-
       <div class="ata-trait-bar">
         <ul class="ata-trait-list">
           {{#each activeTraits as |trait|}}
@@ -31,25 +30,10 @@
             <li class="ata-muted">{{localize "ATA.Trait.None"}}</li>
           {{/each}}
         </ul>
-
-        {{#if editable}}
-          <details class="ata-trait-editor">
-            <summary class="ata-trait-toggle" title="{{localize 'ATA.Trait.Edit'}}">
-              <i class="fa-solid fa-tags"></i>
-              {{localize "ATA.Trait.Edit"}}
-            </summary>
-            <div class="ata-trait-grid">
-              {{#each traitChoices as |trait|}}
-                <label class="ata-trait-option">
-                  <input type="checkbox" name="system.traits" value="{{trait.key}}" {{checked trait.selected}} />
-                  <span>{{trait.label}}</span>
-                </label>
-              {{/each}}
-            </div>
-          </details>
-        {{/if}}
       </div>
     </div>
+  </header>
+
   </header>
 
   <div class="ata-sheet-columns">

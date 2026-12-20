@@ -73,7 +73,7 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       }));
 
     context.raceTraits = raceTraitItems;
-    context.totalRacePoints = raceTraitItems.reduce((sum, t) => sum + t.rp, 0);
+    context.totalRacePoints = system.racePoints ?? 0;
 
     const saveKeys = ["fortitude", "reflex", "will"];
     context.saves = saveKeys.map((key) => ({
@@ -93,24 +93,26 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
           label,
           hint,
           journalUuid: traitConfig.journalUuid ?? "",
-          selected: system.traits.has(key)
+          selected: Boolean(system.characterTraits?.has(key))
         };
       })
       .sort((a, b) => a.label.localeCompare(b.label));
 
-    context.activeTraits = context.traitChoices.filter((trait) => trait.selected);
+    context.activeTraits = Array.from(system.characterTraits ?? [])
+      .map((key) => {
+        const traitConfig = CONFIG.ATA.creatureTraits?.[key];
+        if (!traitConfig) return null;
+        return {
+          key,
+          label: game.i18n.localize(traitConfig.label) || key,
+          hint: traitConfig.hint ? game.i18n.localize(traitConfig.hint) : "",
+          journalUuid: traitConfig.journalUuid ?? ""
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.label.localeCompare(b.label));
 
     return context;
-  }
-
-  _prepareSubmitData(event, form, formData) {
-    const rawTraits = foundry.utils.getProperty(formData.object, "system.traits");
-    const list = Array.isArray(rawTraits) ? rawTraits : rawTraits ? [rawTraits] : [];
-    const cleanedTraits = list.filter((value) => typeof value === "string" && value.length > 0);
-
-    foundry.utils.setProperty(formData.object, "system.traits", cleanedTraits);
-
-    return super._prepareSubmitData(event, form, formData);
   }
 
   _onRender(context, options) {
