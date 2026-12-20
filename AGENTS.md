@@ -5,7 +5,6 @@ Technical roadmap and conventions for AI assistants and contributors working on 
 ## Source of Truth
 
 - **Storefront / Install:** `README.md`[cite: 2]
-- **Rules Specs:** `docs/combat-mechanics.md` (and future `docs/edition-differences.md`, `docs/character-creation.md`)[cite: 2]
 - **Rules Specs:** `docs/combat-mechanics.md`, `docs/race-points.md` (and future `docs/edition-differences.md`, `docs/character-creation.md`)
 - **Config & Localization:** `src/config.mjs` and `lang/en.json`[cite: 3]
 
