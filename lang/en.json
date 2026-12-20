@@ -2,6 +2,9 @@
   "TYPES": {
     "Actor": {
       "creature": "Creature"
+    },
+    "Item": {
+      "raceTrait": "Race Trait"
     }
   },
   "ATA": {
@@ -20,6 +23,20 @@
       "fortitude": "Fortitude",
       "reflex": "Reflex",
       "will": "Will"
+    },
+    "RaceTraitCategory": {
+      "featAndSkill": "Feat and Skill Racial Traits",
+      "typeQuality": "Creature Type",
+      "sizeQuality": "Size",
+      "abilityModifiers": "Ability Score Modifiers",
+      "languages": "Languages"
+    },
+    "RaceTrait": {
+      "flexibleBonusFeat": "Flexible Bonus Feat",
+      "skilled": "Skilled"
+    },
+    "Race": {
+      "human": "Human"
     },
     "Trait": {
       "Label": "Traits",

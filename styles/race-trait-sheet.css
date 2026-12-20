@@ -65,3 +65,20 @@
   width: 100%;
   border-collapse: collapse;
 }
+
+/* Inside styles/race-trait-sheet.css */
+.ata-item-sheet.race-trait-sheet .description-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.ata-item-sheet.race-trait-sheet .description-group prose-mirror {
+  min-height: 8rem;
+  padding: 0.35rem;
+  background: var(--ata-bg-input);
+  color: var(--ata-text-primary);
+  border: 1px solid var(--ata-accent);
+  border-radius: var(--ata-radius);
+}
