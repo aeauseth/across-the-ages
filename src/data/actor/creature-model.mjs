@@ -1,3 +1,5 @@
+import { getPointBuyCosts, calculatePointBuySpend } from "../../helpers/point-buy.mjs";
+
 const { SchemaField, NumberField, StringField } = foundry.data.fields;
 
 export class CreatureDataModel extends foundry.abstract.TypeDataModel {
@@ -21,6 +23,16 @@ export class CreatureDataModel extends foundry.abstract.TypeDataModel {
   }
 
   prepareDerivedData() {
+    super.prepareDerivedData();
+
+    for (const key of CONFIG.ATA.abilities) {
+      const ability = this.abilities[key];
+      ability.base = Math.max(0, Number(ability.base ?? 0));
+      ability.race = Number(ability.race ?? 0);
+      ability.level = Number(ability.level ?? 0);
+      ability.temp = Number(ability.temp ?? 0);
+    }
+
     const raceDef = CONFIG.ATA?.races?.[this.race] ?? null;
     this.size = raceDef?.size ?? "med";
     this.speed = raceDef?.speed ?? 30;
@@ -52,7 +64,15 @@ export class CreatureDataModel extends foundry.abstract.TypeDataModel {
       }
     }
 
-    for (const stat of Object.values(this.abilities)) stat.total = stat.mod;
+    const costs = getPointBuyCosts();
+    this.pointBuy = calculatePointBuySpend(this.abilities, costs);
+
+    for (const key of CONFIG.ATA.abilities) {
+      const ability = this.abilities[key];
+      ability.mod = ability.base + ability.race + ability.level + ability.temp;
+      ability.total = ability.mod;
+    }
+
     this.saves = {
       fortitude: { ability: "con", total: this.abilities.con.mod },
       reflex: { ability: "dex", total: this.abilities.dex.mod },

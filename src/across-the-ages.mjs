@@ -9,9 +9,13 @@ import { RaceSheet } from "./sheets/item/race-sheet.mjs";
 
 import { ATA } from "./config.mjs";
 
+import { registerPointBuySettings } from "./helpers/settings.mjs";
+
 CONFIG.ATA = ATA;
 
 Hooks.once("init", () => {
+  registerPointBuySettings();
+
   CONFIG.Actor.dataModels.creature = CreatureDataModel;
   foundry.documents.collections.Actors.registerSheet("across-the-ages", CreatureSheet, {
     types: ["creature"],

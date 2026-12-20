@@ -1,4 +1,16 @@
+// config.mjs
 export const ATA = {};
+
+ATA.pointBuy = Object.freeze({
+  defaultBudget: 27,
+  defaultCosts: Object.freeze({
+    0: 0,
+    1: 2,
+    2: 5,
+    3: 9,
+    4: 14
+  })
+});
 
 ATA.abilities = ["str", "dex", "con", "int", "wis", "cha"];
 // ATA.abilities = {
