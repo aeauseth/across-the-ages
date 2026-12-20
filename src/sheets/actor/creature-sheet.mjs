@@ -35,6 +35,8 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   };
 
   async _prepareContext(options) {
+    globalThis.actor = this.actor;
+
     const context = await super._prepareContext(options);
     const system = this.document.system;
 
@@ -114,7 +116,19 @@ export class CreatureSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       })
       .sort((a, b) => a.label.localeCompare(b.label));
 
-    context.activeTraits = context.traitChoices.filter((trait) => trait.selected);
+    context.activeTraits = Array.from(system.characterTraits ?? [])
+      .map((key) => {
+        const traitConfig = CONFIG.ATA.creatureTraits?.[key];
+        if (!traitConfig) return null;
+        return {
+          key,
+          label: game.i18n.localize(traitConfig.label) || key,
+          hint: traitConfig.hint ? game.i18n.localize(traitConfig.hint) : "",
+          journalUuid: traitConfig.journalUuid ?? ""
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.label.localeCompare(b.label));
 
     const raceTraitItems = this.document.items
       .filter((item) => item.type === "raceTrait")

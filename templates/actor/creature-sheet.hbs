@@ -24,27 +24,6 @@
             <li class="ata-muted">{{localize "ATA.Trait.None"}}</li>
           {{/each}}
         </ul>
-
-        {{#if editable}}
-          <details class="ata-trait-editor">
-            <summary class="ata-trait-toggle" title="{{localize 'ATA.Trait.Edit'}}">
-              <i class="fa-solid fa-tags"></i> {{localize "ATA.Trait.Edit"}}
-            </summary>
-            <div class="ata-trait-grid">
-              {{#each traitChoices as |trait|}}
-                <label class="ata-trait-option">
-                  <input
-                    type="checkbox"
-                    name="system.traits"
-                    value="{{trait.key}}"
-                    {{checked trait.selected}}
-                  />
-                  <span>{{trait.label}}</span>
-                </label>
-              {{/each}}
-            </div>
-          </details>
-        {{/if}}
       </div>
     </div>
   </header>
@@ -56,15 +35,8 @@
         <div class="ata-ability-list">
           {{#each abilities as |ab|}}
             <div class="ata-stat-row" title="{{ab.name}}">
-              <label class="ata-stat-label" for="ability-{{ab.key}}">{{ab.label}}</label>
-              <input
-                id="ability-{{ab.key}}"
-                class="ata-mod-input"
-                type="number"
-                name="system.abilities.{{ab.key}}.mod"
-                value="{{ab.mod}}"
-                step="1"
-              />
+              <span class="ata-stat-label">{{ab.label}}</span>
+              <span class="ata-mod-input ata-mod-readonly" aria-readonly="true">{{numberFormat ab.mod decimals=0 sign=true}}</span>
             </div>
           {{/each}}
         </div>
